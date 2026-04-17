@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SRSA 智能数仓问答台</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">SRSA 工作台</p>
+          <h1>ChatBI 控制台</h1>
+          <p class="muted">围绕提问、澄清、SQL 检查与结果分析的交互式数据问答界面。</p>
+        </div>
+
+        <section class="panel assistant-panel">
+          <div class="panel-head">
+            <span>智能助手</span>
+            <span id="llm-badge" class="badge live">检测中</span>
+          </div>
+          <button class="assistant-card active" type="button">
+            <strong>SQL 问答助手</strong>
+            <span>多阶段 SQL 推理</span>
+          </button>
+          <button class="assistant-card" type="button" disabled>
+            <strong>运维分析助手</strong>
+            <span>预留角色</span>
+          </button>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-head">
+            <span>会话历史</span>
+            <span id="history-count" class="badge">0 次</span>
+          </div>
+          <div id="session-history" class="history-list empty-state">暂无历史记录。</div>
+        </section>
+
+        <section class="panel preset-panel">
+          <div class="panel-head">
+            <span>示例问题</span>
+          </div>
+          <div id="preset-list" class="preset-list"></div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">对话区</p>
+            <h2>发起问题、补充澄清、对比 SQL 与结果，并继续追问分析。</h2>
+          </div>
+          <div class="hero-metrics" id="hero-metrics">
+            <div class="metric-card">
+              <span>模式</span>
+              <strong id="runtime-mode-value">真实数据库运行时</strong>
+            </div>
+            <div class="metric-card">
+              <span>模型通道</span>
+              <strong id="runtime-channel-value">检测中</strong>
+            </div>
+            <div class="metric-card">
+              <span>在线模型</span>
+              <strong id="runtime-model-value">未检测</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="conversation-panel">
+          <div id="conversation" class="conversation"></div>
+          <section class="follow-up-panel">
+            <div class="panel-head">
+              <span>推荐追问</span>
+            </div>
+            <div id="follow-up-list" class="follow-up-list empty-state">先执行一次查询，系统再推荐后续问题。</div>
+          </section>
+          <form id="query-form" class="composer">
+            <label class="composer-label" for="query-input">向数据助手提问</label>
+            <div class="composer-topline">
+              <label class="db-picker-label" for="db-select">数据库</label>
+              <select id="db-select" class="db-select"></select>
+            </div>
+            <div class="composer-row">
+              <textarea id="query-input" name="query" rows="3" placeholder="例如：我们有多少歌手？"></textarea>
+              <button id="submit-button" class="submit-button" type="submit">开始查询</button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <aside class="inspector">
+        <section class="panel">
+          <div class="panel-head">
+            <span>执行摘要</span>
+          </div>
+          <div id="summary-cards" class="summary-cards"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span>意图与澄清</span>
+          </div>
+          <div id="intent-panel" class="detail-stack empty-state">执行查询后，这里会显示意图解析与澄清信息。</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span>规划与校验</span>
+          </div>
+          <div id="plan-panel" class="detail-stack empty-state">执行查询后，这里会显示规划步骤与校验轨迹。</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span>结果浏览</span>
+          </div>
+          <div class="tab-group">
+            <button class="tab-button active" type="button" data-tab="results">结果</button>
+            <button class="tab-button" type="button" data-tab="sql">SQL</button>
+          </div>
+          <div id="results-tab" class="tab-panel"></div>
+          <div id="sql-tab" class="tab-panel hidden"></div>
+        </section>
+      </aside>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
